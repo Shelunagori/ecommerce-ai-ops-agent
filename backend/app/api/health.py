@@ -28,7 +28,7 @@ def get_readiness_check() -> Callable[..., dict[str, str]]:
     return readiness_checks
 
 
-@router.get("", response_model=HealthResponse)
+@router.api_route("", methods=["GET", "HEAD"], response_model=HealthResponse)
 def health() -> HealthResponse:
     return HealthResponse(status="ok", service=SERVICE_NAME)
 
